@@ -1,0 +1,96 @@
+/**
+ * Toast & Modal System Styles
+ * Manages the visual language, perceived depth, and animation behavior
+ * for application-wide transient notifications and confirmation dialogs.
+ */
+
+/* --- TOAST NOTIFICATION STYLES --- */
+
+.toast-container {
+  /* backdrop-blur-md creates a frosted-glass effect for a modern notification feel. */
+  @apply fixed top-6 right-6 z-50 px-6 py-3 rounded-lg shadow-lg flex items-center gap-3 backdrop-blur-md text-white font-medium border;
+}
+
+.toast-success {
+  /* Soft green tones with a translucent border reinforce a positive outcome. */
+  @apply bg-green-600/90 border-green-500/50;
+}
+
+.toast-error {
+  /* High-contrast red draws immediate attention to failure states. */
+  @apply bg-red-500/90 border-red-400/50;
+}
+
+.toast-icon {
+  @apply w-6 h-6;
+}
+
+/* --- MODAL (CONFIRMATION DIALOG) STYLES --- */
+
+.modal-overlay {
+  /* backdrop-blur-sm softens the background to focus the user on the dialog action. */
+  @apply fixed inset-0 z-50 flex items-center justify-center bg-gray-900/40 backdrop-blur-sm p-4;
+}
+
+.modal-content {
+  /* transform + transition-all ensures smooth entry and exit animations. */
+  @apply bg-white rounded-2xl shadow-2xl max-w-sm w-full p-6 border border-gray-100 transform transition-all;
+}
+
+.modal-icon-wrapper {
+  /* Red icon container signals a destructive or irreversible action. */
+  @apply flex items-center justify-center w-12 h-12 rounded-full bg-red-100 mb-4 mx-auto;
+}
+
+.modal-icon {
+  @apply w-6 h-6;
+}
+
+.modal-title {
+  @apply text-lg font-bold text-center text-gray-800 mb-2;
+}
+
+.modal-description {
+  @apply text-center text-gray-500 text-sm mb-6;
+}
+
+.modal-actions {
+  /* Flex layout ensures both buttons remain comfortably tappable on mobile. */
+  @apply flex gap-3;
+}
+
+.modal-btn-cancel {
+  @apply flex-1 py-2.5 px-4 bg-gray-100 hover:bg-gray-200 text-gray-700 font-medium rounded-lg transition-colors;
+}
+
+.modal-btn-confirm {
+  /* Red primary action button reinforces the destructive nature of the confirmation. */
+  @apply flex-1 py-2.5 px-4 bg-red-500 hover:bg-red-600 text-white font-medium rounded-lg shadow-sm transition-colors;
+}
+
+/* --- ANIMATIONS (VUE TRANSITION STATES) --- */
+
+/**
+ * Toast Animations
+ * cubic-bezier easing produces a subtle bounce effect on enter,
+ * making notifications feel responsive rather than mechanical.
+ */
+.toast-enter-active, .toast-leave-active { 
+  transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55); 
+}
+.toast-enter-from { opacity: 0; transform: translateY(-20px) scale(0.9); }
+.toast-leave-to { opacity: 0; transform: translateY(-20px) scale(0.9); }
+
+/**
+ * Modal Animations
+ * The overlay fades independently while the content scales up from a slightly
+ * lower position, reinforcing the layered depth between background and dialog.
+ */
+.fade-enter-active, .fade-leave-active { transition: opacity 0.3s ease; }
+.fade-enter-from, .fade-leave-to { opacity: 0; }
+
+/* Separate transition physics for the modal content panel */
+.fade-enter-active .bg-white { 
+  transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55); 
+}
+.fade-enter-from .bg-white { transform: scale(0.9) translateY(10px); }

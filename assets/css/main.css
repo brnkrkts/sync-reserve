@@ -1,0 +1,43 @@
+/**
+ * Global Styles & Tailwind Configuration
+ * Centralizes the project's design language, typography,
+ * and reusable UI primitives (design tokens).
+ */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/**
+ * @layer components
+ * Encapsulates core UI elements within Tailwind's component layer to reduce
+ * class noise in markup while preserving the utility-first approach.
+ */
+@layer components {
+  
+  /* --- Primary Action Button --- */
+  .btn-primary {
+    /* duration-200 ensures a smooth transition; hover state provides clear interaction feedback. */
+    @apply px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors duration-200 disabled:opacity-50;
+  }
+  
+  /* --- Standard Form Input --- */
+  .input-field {
+    /* ring-2 focus indicator meets accessibility contrast requirements. */
+    @apply w-full border border-gray-300 rounded-md p-2 focus:ring-2 focus:ring-blue-500 focus:outline-none;
+  }
+
+  /* --- Base Layout Card --- */
+  .card {
+    /* shadow-md with a soft border creates perceived elevation on white backgrounds. */
+    @apply bg-white shadow-md rounded-xl p-6 border border-gray-100;
+  }
+}
+
+/**
+ * Global Base Styles
+ * Sets font smoothing and base color tokens across the entire document.
+ */
+body {
+  @apply antialiased text-gray-900 bg-gray-50;
+}
